@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Donor {
+  id                Int    @id @default(autoincrement())
+  name              String
+  age               Int
+  gender            String
+  bloodType         String
+  phone             String
+  address           String
+
+  email             String?
+  availability      String?
+  totalDonations    Int?
+  totalPintsDonated Int?
+
+  donations Donation[]
+}
+
+model Donation {
+  id           Int      @id @default(autoincrement())
+  donorId      Int
+  donationDate DateTime
+  units        Int
+
+  donor Donor @relation(fields: [donorId], references: [id], onDelete: Cascade)
+}
+
+model Inventory {
+  id        Int    @id @default(autoincrement())
+  bloodType String @unique
+  units     Int
+}
+model BloodIssue {
+  id          Int      @id @default(autoincrement())
+  bloodGroup  String
+  units       Int
+  patientName String
+  issueDate   DateTime @default(now())
+}
+model Report {
+  id        Int      @id @default(autoincrement())
+  title     String
+  createdAt DateTime @default(now())
+}
